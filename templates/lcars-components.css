@@ -1,6 +1,7 @@
 /* ==========================================================================
    LCARS Components — pure-CSS component library for TNG-style interfaces
-   Palette: TNG 2369 (canon). Geometry per references/design-system.md §2.
+   Palette: TNG 2369 (canon) by default; switch era via data-lcars-palette.
+   Geometry per references/design-system.md §2.
    No gradients. No shadows. No JS required for layout. MIT licensed.
    ========================================================================== */
 
@@ -52,12 +53,97 @@
   --lcars-r-inner: 35px 25px;
 
   --lcars-font: 'Antonio', 'Liberation Sans Narrow', 'Arial Narrow', sans-serif;
+
+  /* ---- semantic aliases (default to TNG 2369) ---- */
+  --lcars-frame:      var(--lcars-golden-tanoi);
+  --lcars-frame-2:    var(--lcars-tanoi);
+  --lcars-primary:    var(--lcars-neon-carrot);
+  --lcars-primary-2:  var(--lcars-atomic-tangerine);
+  --lcars-data:       var(--lcars-anakiwa);
+  --lcars-data-2:     var(--lcars-danub);
+  --lcars-data-3:     var(--lcars-blue-bell);
+  --lcars-nav:        var(--lcars-lilac);
+  --lcars-nav-2:      var(--lcars-hopbush);
+  --lcars-alert:      var(--lcars-red-damask);
+  --lcars-alert-2:    var(--lcars-chestnut-rose);
+  --lcars-text:       var(--lcars-atomic-tangerine);
+  --lcars-text-data:  var(--lcars-anakiwa);
+  --lcars-flash:      var(--lcars-pale-canary);
+}
+
+/* ---------- era-specific palette overrides via data attribute ---------- */
+[data-lcars-palette="picard"] {
+  --lcars-frame:     #6D748C;
+  --lcars-frame-2:   #52596E;
+  --lcars-primary:   #FF6753;
+  --lcars-primary-2: #E7442A;
+  --lcars-data:      #41C4F7;
+  --lcars-data-2:    #37A6D1;
+  --lcars-data-3:    #2A7193;
+  --lcars-nav:       #9EA5BA;
+  --lcars-nav-2:     #D2D5DF;
+  --lcars-alert:     #FF6753;
+  --lcars-alert-2:   #E7442A;
+  --lcars-text:      #F3F4F7;
+  --lcars-text-data: #41C4F7;
+  --lcars-flash:     #F3F4F7;
+}
+
+[data-lcars-palette="lower-decks"] {
+  --lcars-frame:     #FFAA44;
+  --lcars-frame-2:   #FFCC99;
+  --lcars-primary:   #FF7700;
+  --lcars-primary-2: #FF4400;
+  --lcars-data:      #FFCC99;
+  --lcars-data-2:    #FFEECC;
+  --lcars-data-3:    #FF9911;
+  --lcars-nav:       #FF9911;
+  --lcars-nav-2:     #FF7700;
+  --lcars-alert:     #FF4400;
+  --lcars-alert-2:   #CC5500;
+  --lcars-text:      #FFAA44;
+  --lcars-text-data: #FFEECC;
+  --lcars-flash:     #FFFF99;
+}
+
+[data-lcars-palette="lower-decks-padd"] {
+  --lcars-frame:     #5588EE;
+  --lcars-frame-2:   #7799DD;
+  --lcars-primary:   #66CCFF;
+  --lcars-primary-2: #88EEFF;
+  --lcars-data:      #66CCFF;
+  --lcars-data-2:    #7799DD;
+  --lcars-data-3:    #455580;
+  --lcars-nav:       #99CCFF;
+  --lcars-nav-2:     #F3F3FC;
+  --lcars-alert:     #FF3500;
+  --lcars-alert-2:   #FF3500;
+  --lcars-text:      #99CCFF;
+  --lcars-text-data: #F3F3FC;
+  --lcars-flash:     #FFFFFF;
+}
+
+[data-lcars-palette="nemesis-blue"] {
+  --lcars-frame:     #6699FF;
+  --lcars-frame-2:   #88BBFF;
+  --lcars-primary:   #E63D00;
+  --lcars-primary-2: #FF8833;
+  --lcars-data:      #88BBFF;
+  --lcars-data-2:    #6699FF;
+  --lcars-data-3:    #2266FF;
+  --lcars-nav:       #9966CC;
+  --lcars-nav-2:     #9966CC;
+  --lcars-alert:     #DA2537;
+  --lcars-alert-2:   #FF7744;
+  --lcars-text:      #88BBFF;
+  --lcars-text-data: #EBF0FF;
+  --lcars-flash:     #F3F4F7;
 }
 
 /* ---------- base ---------- */
 .lcars-app {
   background: var(--lcars-bg);
-  color: var(--lcars-atomic-tangerine);
+  color: var(--lcars-text);
   font-family: var(--lcars-font);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -72,7 +158,7 @@
    ========================================================================== */
 .lcars-elbow {
   position: relative;
-  background: var(--lcars-golden-tanoi);
+  background: var(--lcars-frame);
   overflow: hidden;
 }
 .lcars-elbow::after {
@@ -124,7 +210,7 @@
   display: flex;
   align-items: center;
   height: var(--lcars-bar-h);
-  background: var(--lcars-tanoi);
+  background: var(--lcars-frame-2);
   color: #000;
   font-size: 2.2rem;
   font-weight: 600;
@@ -148,7 +234,7 @@
   padding: 0 24px;
   display: flex;
   align-items: center;
-  background: var(--lcars-neon-carrot);
+  background: var(--lcars-primary);
 }
 
 /* ==========================================================================
@@ -160,7 +246,7 @@
   justify-content: flex-end;         /* column buttons are right-aligned */
   min-height: 44px;
   padding: 4px 14px;
-  background: var(--lcars-neon-carrot);
+  background: var(--lcars-primary);
   color: #000;
   font-weight: 600;
   font-size: 1.15rem;
@@ -171,10 +257,20 @@
   border: none;
   font-family: var(--lcars-font);
   text-decoration: none;
+  /* keep labels visible when narrow fallbacks load */
+  white-space: nowrap;
+  overflow: hidden;
+}
+.lcars-btn:hover {
+  filter: brightness(1.08);
+}
+.lcars-btn:focus-visible {
+  outline: 3px solid var(--lcars-data);
+  outline-offset: 2px;
 }
 .lcars-btn:active {
-  background: var(--lcars-pale-canary);  /* press flash (animations.md §3) */
-  color: #000;
+  background: var(--lcars-flash) !important;  /* press flash (animations.md §3) */
+  color: #000 !important;
 }
 .btn-block  { border-radius: 0; }
 .btn-pill-l { border-top-left-radius: 22px; border-bottom-left-radius: 22px; }
@@ -199,11 +295,11 @@
    ========================================================================== */
 .lcars-panel {
   background: var(--lcars-bg);
-  border: 2px solid var(--lcars-danub);
+  border: 2px solid var(--lcars-data-2);
 }
 .lcars-panel > .panel-title {
   display: block;
-  background: var(--lcars-danub);
+  background: var(--lcars-data-2);
   color: #000;
   font-weight: 600;
   font-size: 1rem;
@@ -217,7 +313,7 @@
    ========================================================================== */
 .lcars-readout { display: flex; flex-direction: column; min-width: 160px; }
 .lcars-readout .ro-label {
-  background: var(--lcars-blue-bell);
+  background: var(--lcars-data-3);
   color: #000;
   font-size: 0.85rem;
   font-weight: 600;
@@ -226,7 +322,7 @@
   text-align: right;
 }
 .lcars-readout .ro-value {
-  color: var(--lcars-anakiwa);
+  color: var(--lcars-text-data);
   font-size: 3.2rem;
   font-weight: 300;
   text-align: right;
@@ -235,7 +331,7 @@
   font-variant-numeric: tabular-nums;
 }
 .lcars-readout .ro-unit {
-  color: var(--lcars-danub);
+  color: var(--lcars-data-2);
   font-size: 1rem;
   text-align: right;
   padding-right: 10px;
@@ -250,7 +346,7 @@
   border-bottom: 1px dotted var(--lcars-bahama-blue);
   font-size: 1.1rem;
 }
-.lcars-kv .v { color: var(--lcars-anakiwa); font-variant-numeric: tabular-nums; }
+.lcars-kv .v { color: var(--lcars-text-data); font-variant-numeric: tabular-nums; }
 
 /* ==========================================================================
    STATUS DOTS & LIGHTS — hard blinking only (steps).
@@ -259,7 +355,7 @@
   display: inline-block;
   width: 14px; height: 14px;
   border-radius: 50%;
-  background: var(--lcars-anakiwa);
+  background: var(--lcars-data);
   vertical-align: middle;
 }
 .lcars-status-dot.square { border-radius: 0; }
@@ -282,6 +378,8 @@
 .lcars-bg-mariner          { background: var(--lcars-mariner) !important; }
 .lcars-bg-bahama-blue      { background: var(--lcars-bahama-blue) !important; }
 .lcars-bg-indigo           { background: var(--lcars-indigo) !important; }
+.lcars-bg-near-blue        { background: var(--lcars-near-blue) !important; }
+.lcars-bg-navy-blue        { background: var(--lcars-navy-blue) !important; }
 .lcars-bg-lilac            { background: var(--lcars-lilac) !important; }
 .lcars-bg-melrose          { background: var(--lcars-melrose) !important; }
 .lcars-bg-hopbush          { background: var(--lcars-hopbush) !important; }
@@ -294,14 +392,28 @@
 .lcars-bg-bourbon          { background: var(--lcars-bourbon) !important; }
 .lcars-bg-sandy-brown      { background: var(--lcars-sandy-brown) !important; }
 .lcars-bg-rust             { background: var(--lcars-rust) !important; }
+.lcars-bg-tamarillo        { background: var(--lcars-tamarillo) !important; }
 .lcars-bg-husk             { background: var(--lcars-husk) !important; }
 
+.lcars-fg-pale-canary      { color: var(--lcars-pale-canary) !important; }
+.lcars-fg-tanoi            { color: var(--lcars-tanoi) !important; }
+.lcars-fg-golden-tanoi     { color: var(--lcars-golden-tanoi) !important; }
+.lcars-fg-neon-carrot      { color: var(--lcars-neon-carrot) !important; }
+.lcars-fg-atomic-tangerine { color: var(--lcars-atomic-tangerine) !important; }
+.lcars-fg-orange-peel      { color: var(--lcars-orange-peel) !important; }
 .lcars-fg-anakiwa          { color: var(--lcars-anakiwa) !important; }
 .lcars-fg-periwinkle       { color: var(--lcars-periwinkle) !important; }
-.lcars-fg-atomic-tangerine { color: var(--lcars-atomic-tangerine) !important; }
-.lcars-fg-golden-tanoi     { color: var(--lcars-golden-tanoi) !important; }
-.lcars-fg-lilac            { color: var(--lcars-lilac) !important; }
+.lcars-fg-dodger-pale      { color: var(--lcars-dodger-pale) !important; }
+.lcars-fg-dodger-soft      { color: var(--lcars-dodger-soft) !important; }
 .lcars-fg-danub            { color: var(--lcars-danub) !important; }
+.lcars-fg-blue-bell        { color: var(--lcars-blue-bell) !important; }
+.lcars-fg-mariner          { color: var(--lcars-mariner) !important; }
+.lcars-fg-bahama-blue      { color: var(--lcars-bahama-blue) !important; }
+.lcars-fg-indigo           { color: var(--lcars-indigo) !important; }
+.lcars-fg-lilac            { color: var(--lcars-lilac) !important; }
+.lcars-fg-melrose          { color: var(--lcars-melrose) !important; }
+.lcars-fg-hopbush          { color: var(--lcars-hopbush) !important; }
+.lcars-fg-chestnut-rose    { color: var(--lcars-chestnut-rose) !important; }
 .lcars-fg-red-damask       { color: var(--lcars-red-damask) !important; }
 .lcars-fg-black            { color: #000 !important; }
 
@@ -332,11 +444,11 @@
 }
 .lcars-flash { animation: lcars-flash 150ms linear; }
 
-/* red alert mode — swap golds→reds, pulse the frame */
+/* red alert mode — swap frame→alert, pulse the frame */
 .lcars-alert-mode {
-  --lcars-golden-tanoi: #DD6644;
-  --lcars-tanoi:        #CC6666;
-  --lcars-neon-carrot:  #DD6644;
+  --lcars-frame:    var(--lcars-alert);
+  --lcars-frame-2:  var(--lcars-alert-2);
+  --lcars-primary:  var(--lcars-alert);
 }
 @keyframes lcars-alert-pulse {
   0%, 49%   { filter: brightness(1); }
@@ -348,8 +460,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lcars-sweep-in, .lcars-alert-mode .lcars-elbow,
+  .lcars-sweep-in, .lcars-flash,
+  .lcars-alert-mode .lcars-elbow,
   .lcars-alert-mode .lcars-bar { animation: none; }
+  /* keep functional blinks but slow them so they don't strobe */
+  .lcars-blink, .lcars-blink-fast, .lcars-blink-slow {
+    animation: lcars-blink 3s steps(1) infinite;
+  }
 }
 
 /* ==========================================================================
@@ -364,4 +481,30 @@
   }
   .lcars-bar { font-size: 1.4rem; }
   .lcars-readout .ro-value { font-size: 2.2rem; }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --lcars-bar-h: 48px;
+    --lcars-col-w: 0px;
+  }
+  .lcars-column {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .lcars-column .lcars-btn { flex: 1 1 40%; justify-content: center; }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY — screen-reader-only text, skip link.
+   ========================================================================== */
+.lcars-sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

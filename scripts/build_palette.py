@@ -7,6 +7,7 @@ Usage:
     python3 build_palette.py 2357            # early TNG
     python3 build_palette.py picard          # ST:P modern theme
     python3 build_palette.py lower-decks     # Lower Decks bright theme
+    python3 build_palette.py lower-decks-padd# Lower Decks handheld theme
     python3 build_palette.py nemesis-blue    # Nemesis blue variant
     python3 build_palette.py --list          # list available palettes
 
@@ -54,6 +55,12 @@ PALETTES = {
         "butter": "#FFEECC", "daybreak": "#FF9911", "harvestgold": "#FFAA44",
         "honey": "#FFCC99", "october-sunset": "#FF4400", "orange": "#FF7700",
         "pumpkin-pie": "#CC5500",
+    },
+    "lower-decks-padd": {
+        "alpha-blue": "#5588EE", "arctic-ice": "#66CCFF", "arctic-snow": "#99CCFF",
+        "beta-blue": "#7799DD", "night-cloud": "#344470", "night-rain": "#455580",
+        "radioactive": "#88EEFF", "starship-white": "#F3F3FC",
+        "sunset-red": "#FF3500",
     },
     "lower-decks-padd": {
         "alpha-blue": "#5588EE", "arctic-ice": "#66CCFF", "arctic-snow": "#99CCFF",

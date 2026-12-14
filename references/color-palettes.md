@@ -188,3 +188,9 @@ reserved for alerts/primary only.
   --lcars-anakiwa:      #CC99CC;
 }
 ```
+
+## 2027 Palette Options
+
+For modern, color-theory-informed LCARS palettes, see `references/palettes-2027.md`.
+It contains 16 sets of 7 fine-tuned interface colors plus a drop-in CSS file at
+`templates/palettes-2027.css`.

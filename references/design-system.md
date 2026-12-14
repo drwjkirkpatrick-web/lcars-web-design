@@ -44,6 +44,16 @@ on-screen proportions — circular radii look "webby", elliptical reads canon.
 or the frame looks spindly. For a 7" Pi kiosk: bar-h 48–56, col-w 96–120.
 For desktop: bar-h 80–100, col-w 140–180.
 
+**Anti-pattern (shipped in v1.0.0 templates, caught by render verification):**
+do NOT give the cutout a viewport-unit width (`width: 100vw`) or skip
+`overflow: hidden` on the elbow. The oversized black cutout escapes the
+elbow's box and paints over the content area — content panels vanish —
+and if the elbow element itself is only `col-w` wide, the cutout starts
+at the element's right edge and the L never forms. The elbow element must
+be `col-w + extension` wide (grid column = `calc(var(--col-w) + 90px)`),
+`overflow: hidden` must be set, and the `::after` must be bounded with
+`right: 0; bottom: 0`. The shipped templates implement exactly this.
+
 ## 3. Layout Patterns
 
 ### Pattern A — Bridge Console / Main Screen (default)

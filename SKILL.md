@@ -149,15 +149,19 @@ reads as an authentic panel chirp. Snippet in `references/animations.md`.
 1. **Pick the era/palette** — default to TNG 2369 (golden-tanoi frame).
    Use `scripts/build_palette.py <era>` to emit CSS custom properties for
    any canon era (2357, 2369, 2375, 2379, picard, lower-decks, nemesis-blue).
-2. **Copy `templates/lcars-base.html`** for a minimal page, or
+2. **Copy `templates/lcars-base.html`** for a minimal page,
    **`templates/lcars-dashboard.html`** for a full animated sensor-style
-   dashboard (boot sweep, blinking status, ticking readouts, beeps).
-3. **Structure the screen**: top-left elbow + title bar → left button column
+   dashboard (boot sweep, blinking status, ticking readouts, beeps), or
+   **`templates/lcars-padd.html`** for a handheld/mobile layout.
+3. **Use `scripts/lcars-core.js`** for reusable audio, alerts, readouts, boot
+   orchestration, and chart primitives — the dashboard consumes it as a module.
+4. **Structure the screen**: top-left elbow + title bar → left button column
    → content panels → optional bottom elbow + status footer.
-4. **Assign colors by function** (see grammar rule 3), not by taste.
-5. **Add motion last**: boot sweep on load, blinks for live status, press
+5. **Assign colors by function** (see grammar rule 3), not by taste. Swap era
+   instantly with `data-lcars-palette` on the root element.
+6. **Add motion last**: boot sweep on load, blinks for live status, press
    flashes on buttons. Keep it under ~400ms total boot.
-6. **Verify with the checklist below**, ideally with a browser screenshot.
+7. **Verify with the checklist below**, ideally with a browser screenshot.
 
 ## Component Recipes (all in templates/lcars-components.css)
 
@@ -172,6 +176,24 @@ reads as an authentic panel chirp. Snippet in `references/animations.md`.
 
 ## Pitfalls (Learned from Real LCARS Builds)
 
+- **The elbow cutout must be bounded to the elbow's own box** — the exact
+  bug this skill's own templates shipped with (caught by headless render
+  verification, July 2026): `.elbow::after` with `width: 100vw` and NO
+  `overflow: hidden` on the elbow paints a black rectangle over the ENTIRE
+  content area (content panels vanish), and if the elbow element is only
+  `col-w` wide, the cutout's `left: col-w` starts AT the elbow's right
+  edge — so the L-shape never forms at all (you get a solid tall block).
+  Correct construction: grid column 1 = `calc(var(--col-w) + 90px)`, elbow
+  `width: 100%` of that column WITH `overflow: hidden`, and the `::after`
+  bounded with `right: 0; bottom: 0` (never viewport units). The button
+  column inside that grid column is then `width: var(--col-w)` so it sits
+  under the vertical arm only. Both shipped templates use this pattern —
+  copy them.
+- **Buttons truncate labels when Antonio fails to load** — fallback stacks
+  (Arial Narrow → DejaVu Sans) run much wider than Antonio, and right-
+  aligned labels clip mid-word on offline kiosks and headless renders.
+  Every `.lcars-btn` needs `white-space: nowrap; overflow: hidden;`
+  (plus keep labels short: ≤ 10 chars at `col-w = 150px`).
 - **Don't use gradients/shadows** — instant canon-break. Okuda's panels were
   backlit film: flat light, flat color.
 - **Don't round content panels** — only frame geometry is rounded. Content
@@ -191,14 +213,30 @@ reads as an authentic panel chirp. Snippet in `references/animations.md`.
 ## Verification Checklist
 
 - [ ] Black page background, no gradients/shadows anywhere
-- [ ] Elbow radii: outer elliptical radius + smaller offset inner cutout
+- [ ] Elbow radii: outer elliptical radius + smaller offset inner cutout,
+      AND the cutout is bounded to the elbow's own box (overflow: hidden,
+      no viewport-unit widths on ::after)
 - [ ] All colors from canon palette tables (no invented hex values)
 - [ ] Antonio (or narrow fallback) loaded; all labels uppercase
-- [ ] Buttons have black text on colored bg; ≥32px hit targets
+- [ ] Buttons have black text on colored bg; ≥32px hit targets;
+      labels fully visible (nowrap + overflow: hidden set)
 - [ ] Blinks use steps(), boot sweep < 400ms, no smooth fades
 - [ ] Numbers right-aligned; labels uppercase with letter-spacing
 - [ ] Screenshot at target display size: reads clearly from 2m away
   (Okuda's original NTSC readability test)
+
+**Render verification recipe (proven on this fleet):** text/code review
+misses geometry bugs — the elbow overpaint bug above survived a full code
+read. To actually SEE the artifact: serve the directory
+(`python3 -m http.server <port> --bind 127.0.0.1`, run in background),
+then screenshot with headless Firefox
+(`firefox --headless --screenshot=out.png --window-size=1280,800 <url>`)
+and inspect the PNG with vision_analyze. Two gotchas: (a) boot/load
+animations make the screenshot capture mid-sweep state — inject
+`<style>.sweep{animation:none!important}</style>` into a throwaway copy
+for the settled-state shot; (b) browser_navigate refuses file:// and
+local addresses under the web-brief security profile, which is exactly
+why the local http.server + headless-Firefox path exists.
 
 ## Linked Files
 
@@ -216,5 +254,15 @@ reads as an authentic panel chirp. Snippet in `references/animations.md`.
   color utility classes and animation classes.
 - `templates/lcars-dashboard.html` — complete animated dashboard: boot sweep,
   live-ticking readouts, blinking status, CSS bar chart, procedural beeps.
+- `templates/lcars-padd.html` — handheld/mobile PADD layout (top bar,
+  horizontal button row, message cards, thin footer).
+- `templates/lcars-palette-gallery.html` — browsable gallery of all 2027
+  palettes rendered as mini LCARS cards.
+- `templates/palettes-2027.css` — CSS custom properties for the 16 2027
+  palette options.
+- `scripts/lcars-core.js` — reusable JS library: audio, alert toggle,
+  readout ticking, boot sweep, bar chart, demo telemetry helpers.
 - `scripts/build_palette.py` — emit CSS custom properties for any canon era:
   `python3 build_palette.py 2369 > palette.css`
+- `references/palettes-2027.md` and `references/palettes-2027.json` —
+  16 modern 2027 palettes (7 colors each) with contrast documentation.

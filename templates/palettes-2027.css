@@ -1,0 +1,310 @@
+/* ==========================================================================
+   LCARS 2027 Palette Options — 16 sets of 7 fine-tuned interface colors.
+   Each palette is named and uses the semantic aliases from lcars-components.css.
+   Usage: <html data-lcars-palette="luminous-blue">
+   Generated from references/palettes-2027.json.
+   ========================================================================== */
+
+[data-lcars-palette="luminous-blue"] {
+  /* WGSN 2027 Colour of the Year. Deep luminous blue with warm alert accent. */
+  --lcars-frame: #629AE8;
+  --lcars-frame-2: #92A1EB;
+  --lcars-primary: #4C8BF5;
+  --lcars-primary-2: #4C8BF5;
+  --lcars-secondary: #92A1EB;
+  --lcars-data: #ADB2EA;
+  --lcars-data-2: #8CC5D8;
+  --lcars-data-3: #92A1EB;
+  --lcars-nav: #8CC5D8;
+  --lcars-nav-2: #ADB2EA;
+  --lcars-alert: #F35824;
+  --lcars-alert-2: #F35824;
+  --lcars-text: #4C8BF5;
+  --lcars-text-data: #ADB2EA;
+  --lcars-flash: #F9EA9E;
+}
+
+[data-lcars-palette="bio-teal"] {
+  /* Restorative biophilia: teal + olive on dark ground. */
+  --lcars-frame: #3BDCA7;
+  --lcars-frame-2: #84E0E0;
+  --lcars-primary: #1CC8AC;
+  --lcars-primary-2: #1CC8AC;
+  --lcars-secondary: #84E0E0;
+  --lcars-data: #AFDAE8;
+  --lcars-data-2: #9DBF58;
+  --lcars-data-3: #84E0E0;
+  --lcars-nav: #9DBF58;
+  --lcars-nav-2: #AFDAE8;
+  --lcars-alert: #ED8C2A;
+  --lcars-alert-2: #ED8C2A;
+  --lcars-text: #1CC8AC;
+  --lcars-text-data: #AFDAE8;
+  --lcars-flash: #CCEFA8;
+}
+
+[data-lcars-palette="champagne-warm"] {
+  /* Champagne and greige warmth with espresso text. */
+  --lcars-frame: #DCC088;
+  --lcars-frame-2: #E2CFB5;
+  --lcars-primary: #D68C41;
+  --lcars-primary-2: #D68C41;
+  --lcars-secondary: #E2CFB5;
+  --lcars-data: #E8E0C9;
+  --lcars-data-2: #A17FB2;
+  --lcars-data-3: #E2CFB5;
+  --lcars-nav: #A17FB2;
+  --lcars-nav-2: #E8E0C9;
+  --lcars-alert: #E84F30;
+  --lcars-alert-2: #E84F30;
+  --lcars-text: #D68C41;
+  --lcars-text-data: #E8E0C9;
+  --lcars-flash: #FCF4CE;
+}
+
+[data-lcars-palette="dusk-indigo"] {
+  /* Analogous indigo-violet family with apricot complement. */
+  --lcars-frame: #8A6DE3;
+  --lcars-frame-2: #B293D1;
+  --lcars-primary: #7C6FE3;
+  --lcars-primary-2: #7C6FE3;
+  --lcars-secondary: #B293D1;
+  --lcars-data: #D4B2E5;
+  --lcars-data-2: #869BC4;
+  --lcars-data-3: #B293D1;
+  --lcars-nav: #869BC4;
+  --lcars-nav-2: #D4B2E5;
+  --lcars-alert: #EF8A42;
+  --lcars-alert-2: #EF8A42;
+  --lcars-text: #7C6FE3;
+  --lcars-text-data: #D4B2E5;
+  --lcars-flash: #F7F7BA;
+}
+
+[data-lcars-palette="energy-orange"] {
+  /* High-energy orange with split-complementary teal accent. */
+  --lcars-frame: #EF8A42;
+  --lcars-frame-2: #EBC579;
+  --lcars-primary: #F26C0C;
+  --lcars-primary-2: #F26C0C;
+  --lcars-secondary: #EBC579;
+  --lcars-data: #EAB7AD;
+  --lcars-data-2: #4DC0CB;
+  --lcars-data-3: #EBC579;
+  --lcars-nav: #4DC0CB;
+  --lcars-nav-2: #EAB7AD;
+  --lcars-alert: #ED2A2A;
+  --lcars-alert-2: #ED2A2A;
+  --lcars-text: #F26C0C;
+  --lcars-text-data: #EAB7AD;
+  --lcars-flash: #FCF49B;
+}
+
+[data-lcars-palette="digital-earth"] {
+  /* Sustainable earth tones: olive, clay, ochre. */
+  --lcars-frame: #A3BA5E;
+  --lcars-frame-2: #C8CD97;
+  --lcars-primary: #7BA63F;
+  --lcars-primary-2: #7BA63F;
+  --lcars-secondary: #C8CD97;
+  --lcars-data: #DBC4A2;
+  --lcars-data-2: #C99F82;
+  --lcars-data-3: #C8CD97;
+  --lcars-nav: #C99F82;
+  --lcars-nav-2: #DBC4A2;
+  --lcars-alert: #E25236;
+  --lcars-alert-2: #E25236;
+  --lcars-text: #7BA63F;
+  --lcars-text-data: #DBC4A2;
+  --lcars-flash: #F7F2BA;
+}
+
+[data-lcars-palette="heat-map"] {
+  /* Violet to yellow heat gradient energy for sport/tech dashboards. */
+  --lcars-frame: #A855F7;
+  --lcars-frame-2: #9370DB;
+  --lcars-primary: #DF1FDF;
+  --lcars-primary-2: #DF1FDF;
+  --lcars-secondary: #9370DB;
+  --lcars-data: #F4D63D;
+  --lcars-data-2: #D16086;
+  --lcars-data-3: #9370DB;
+  --lcars-nav: #D16086;
+  --lcars-nav-2: #F4D63D;
+  --lcars-alert: #E83030;
+  --lcars-alert-2: #E83030;
+  --lcars-text: #DF1FDF;
+  --lcars-text-data: #F4D63D;
+  --lcars-flash: #FDFDB4;
+}
+
+[data-lcars-palette="riso-fluorescent"] {
+  /* Two-ink riso blue with fluorescent pink accent. */
+  --lcars-frame: #56AFDB;
+  --lcars-frame-2: #9CBFE2;
+  --lcars-primary: #269DD8;
+  --lcars-primary-2: #269DD8;
+  --lcars-secondary: #9CBFE2;
+  --lcars-data: #ED5EA5;
+  --lcars-data-2: #8CD8CB;
+  --lcars-data-3: #9CBFE2;
+  --lcars-nav: #8CD8CB;
+  --lcars-nav-2: #ED5EA5;
+  --lcars-alert: #F32469;
+  --lcars-alert-2: #F32469;
+  --lcars-text: #269DD8;
+  --lcars-text-data: #ED5EA5;
+  --lcars-flash: #FEFF99;
+}
+
+[data-lcars-palette="deep-teal"] {
+  /* Deep teal with cloud-white data fields. */
+  --lcars-frame: #39B9C5;
+  --lcars-frame-2: #A2C8DB;
+  --lcars-primary: #2DACB7;
+  --lcars-primary-2: #2DACB7;
+  --lcars-secondary: #A2C8DB;
+  --lcars-data: #DDE8ED;
+  --lcars-data-2: #869BC4;
+  --lcars-data-3: #A2C8DB;
+  --lcars-nav: #869BC4;
+  --lcars-nav-2: #DDE8ED;
+  --lcars-alert: #EA7047;
+  --lcars-alert-2: #EA7047;
+  --lcars-text: #2DACB7;
+  --lcars-text-data: #DDE8ED;
+  --lcars-flash: #FBF3CF;
+}
+
+[data-lcars-palette="matcha-clay"] {
+  /* Matcha green and terracotta clay pairing. */
+  --lcars-frame: #9EBC75;
+  --lcars-frame-2: #84CD7D;
+  --lcars-primary: #7AA044;
+  --lcars-primary-2: #7AA044;
+  --lcars-secondary: #84CD7D;
+  --lcars-data: #B7E0C1;
+  --lcars-data-2: #CDB297;
+  --lcars-data-3: #84CD7D;
+  --lcars-nav: #CDB297;
+  --lcars-nav-2: #B7E0C1;
+  --lcars-alert: #E25236;
+  --lcars-alert-2: #E25236;
+  --lcars-text: #7AA044;
+  --lcars-text-data: #B7E0C1;
+  --lcars-flash: #F7EDBA;
+}
+
+[data-lcars-palette="butter-cherry"] {
+  /* Butter yellow with cherry chrome red accent. */
+  --lcars-frame: #EDD55E;
+  --lcars-frame-2: #EAEAAD;
+  --lcars-primary: #EDCD2A;
+  --lcars-primary-2: #EDCD2A;
+  --lcars-secondary: #EAEAAD;
+  --lcars-data: #EBD8C5;
+  --lcars-data-2: #D27996;
+  --lcars-data-3: #EAEAAD;
+  --lcars-nav: #D27996;
+  --lcars-nav-2: #EBD8C5;
+  --lcars-alert: #F32447;
+  --lcars-alert-2: #F32447;
+  --lcars-text: #EDCD2A;
+  --lcars-text-data: #EBD8C5;
+  --lcars-flash: #FDF9CD;
+}
+
+[data-lcars-palette="olive-botanical"] {
+  /* Muted olive family with botanical secondary tones. */
+  --lcars-frame: #95AC52;
+  --lcars-frame-2: #A9CD97;
+  --lcars-primary: #7A8E3D;
+  --lcars-primary-2: #7A8E3D;
+  --lcars-secondary: #A9CD97;
+  --lcars-data: #BCDBBC;
+  --lcars-data-2: #69AE97;
+  --lcars-data-3: #A9CD97;
+  --lcars-nav: #69AE97;
+  --lcars-nav-2: #BCDBBC;
+  --lcars-alert: #E85E30;
+  --lcars-alert-2: #E85E30;
+  --lcars-text: #7A8E3D;
+  --lcars-text-data: #BCDBBC;
+  --lcars-flash: #E1F3BD;
+}
+
+[data-lcars-palette="clay-terracotta"] {
+  /* Warm clay and terracotta with cool nav accent. */
+  --lcars-frame: #CC8865;
+  --lcars-frame-2: #D4B890;
+  --lcars-primary: #CC6632;
+  --lcars-primary-2: #CC6632;
+  --lcars-secondary: #D4B890;
+  --lcars-data: #E0D9B7;
+  --lcars-data-2: #7AA3B7;
+  --lcars-data-3: #D4B890;
+  --lcars-nav: #7AA3B7;
+  --lcars-nav-2: #E0D9B7;
+  --lcars-alert: #E23636;
+  --lcars-alert-2: #E23636;
+  --lcars-text: #CC6632;
+  --lcars-text-data: #E0D9B7;
+  --lcars-flash: #F9EEB8;
+}
+
+[data-lcars-palette="mineral-greige"] {
+  /* Low-chroma greige mineral palette with one loud accent. */
+  --lcars-frame: #B7AB93;
+  --lcars-frame-2: #CFC9AF;
+  --lcars-primary: #B49964;
+  --lcars-primary-2: #B49964;
+  --lcars-secondary: #CFC9AF;
+  --lcars-data: #AFC4CF;
+  --lcars-data-2: #9284AD;
+  --lcars-data-3: #CFC9AF;
+  --lcars-nav: #9284AD;
+  --lcars-nav-2: #AFC4CF;
+  --lcars-alert: #DC563B;
+  --lcars-alert-2: #DC563B;
+  --lcars-text: #B49964;
+  --lcars-text-data: #AFC4CF;
+  --lcars-flash: #F9F3D1;
+}
+
+[data-lcars-palette="pop-pink"] {
+  /* Dopamine design: vibrant pink with cyan data accent. */
+  --lcars-frame: #E05199;
+  --lcars-frame-2: #E598AC;
+  --lcars-primary: #E8308C;
+  --lcars-primary-2: #E8308C;
+  --lcars-secondary: #E598AC;
+  --lcars-data: #E5B2DC;
+  --lcars-data-2: #4DA1CB;
+  --lcars-data-3: #E598AC;
+  --lcars-nav: #4DA1CB;
+  --lcars-nav-2: #E5B2DC;
+  --lcars-alert: #F37B24;
+  --lcars-alert-2: #F37B24;
+  --lcars-text: #E8308C;
+  --lcars-text-data: #E5B2DC;
+  --lcars-flash: #FCEC9B;
+}
+
+[data-lcars-palette="eclipse-neon"] {
+  /* Dark-mode neon: cyan frame with green data and purple nav. */
+  --lcars-frame: #3BC1DC;
+  --lcars-frame-2: #84BAE0;
+  --lcars-primary: #19C3E5;
+  --lcars-primary-2: #19C3E5;
+  --lcars-secondary: #84BAE0;
+  --lcars-data: #70DB70;
+  --lcars-data-2: #B674D6;
+  --lcars-data-3: #84BAE0;
+  --lcars-nav: #B674D6;
+  --lcars-nav-2: #70DB70;
+  --lcars-alert: #ED2A2A;
+  --lcars-alert-2: #ED2A2A;
+  --lcars-text: #19C3E5;
+  --lcars-text-data: #70DB70;
+  --lcars-flash: #FEFF99;
+}

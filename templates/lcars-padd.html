@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  LCARS PADD Template — handheld / mobile layout.
+  No left elbow. Top bar with rounded-left cap, horizontal button row,
+  stacked content cards, thin footer bar. Uses lcars-components.css.
+  Palette: Lower Decks PADD by default (set data-lcars-palette to switch).
+  Dependencies: Antonio (Google Fonts), lcars-components.css, lcars-core.js.
+  ============================================================================
+-->
+<html lang="en" data-lcars-palette="lower-decks-padd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LCARS // PADD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lcars-components.css">
+<style>
+/* Lower Decks PADD palette is not in the default semantic set, so define it here. */
+:root {
+  --padd-alpha:   #5588EE;
+  --padd-arctic:  #66CCFF;
+  --padd-snow:    #99CCFF;
+  --padd-beta:    #7799DD;
+  --padd-cloud:   #344470;
+  --padd-rain:    #455580;
+  --padd-radio:   #88EEFF;
+  --padd-white:   #F3F3FC;
+  --padd-red:     #FF3500;
+
+  --lcars-frame:     var(--padd-alpha);
+  --lcars-frame-2:   var(--padd-beta);
+  --lcars-primary:   var(--padd-arctic);
+  --lcars-primary-2: var(--padd-radio);
+  --lcars-data:      var(--padd-arctic);
+  --lcars-data-2:    var(--padd-beta);
+  --lcars-data-3:    var(--padd-cloud);
+  --lcars-nav:       var(--padd-snow);
+  --lcars-nav-2:     var(--padd-white);
+  --lcars-alert:     var(--padd-red);
+  --lcars-alert-2:   var(--padd-red);
+  --lcars-text:      var(--padd-snow);
+  --lcars-text-data: var(--padd-arctic);
+  --lcars-flash:     var(--padd-white);
+}
+
+.padd {
+  min-height: 100vh;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcars-gap);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* top bar: rounded on the left, square on the right (PADD style) */
+.topbar {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: calc(var(--lcars-bar-h) / 2);
+  border-bottom-left-radius: calc(var(--lcars-bar-h) / 2);
+}
+
+/* horizontal button row */
+.nav-row {
+  display: flex;
+  gap: var(--lcars-gap);
+}
+.nav-row .lcars-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+/* message cards */
+.card {
+  display: flex;
+  gap: var(--lcars-gap);
+  align-items: stretch;
+}
+.card-marker {
+  width: 12px;
+  background: var(--lcars-data-2);
+  flex-shrink: 0;
+}
+.card-body {
+  flex: 1;
+  border: 2px solid var(--lcars-data-3);
+  padding: 12px;
+}
+.card-title {
+  color: var(--lcars-text-data);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+.card-meta {
+  color: var(--lcars-data-2);
+  font-size: 0.9rem;
+}
+
+.footer-bar {
+  margin-top: auto;
+}
+
+@media (max-width: 360px) {
+  .nav-row { flex-wrap: wrap; }
+  .nav-row .lcars-btn { flex: 1 1 40%; }
+}
+</style>
+</head>
+<body class="lcars-app">
+<div class="padd" id="padd">
+
+  <a href="#main" class="lcars-sr-only">Skip to main content</a>
+
+  <header class="lcars-bar topbar lcars-sweep-in" style="--i:0" role="banner">
+    <span class="bar-right">
+      PADD-7
+      <span class="lcars-status-dot square lcars-blink" style="margin-left:10px" aria-hidden="true"></span>
+    </span>
+  </header>
+
+  <nav class="nav-row lcars-sweep-in" style="--i:1" aria-label="PADD sections">
+    <button class="lcars-btn btn-block" data-beep="std" type="button">Logs</button>
+    <button class="lcars-btn btn-block" data-beep="confirm" style="background: var(--lcars-data)" type="button">Crew</button>
+    <button class="lcars-btn btn-block" data-beep="confirm" style="background: var(--lcars-data-3)" type="button">Map</button>
+    <button class="lcars-btn btn-block" id="alert-btn" data-beep="alert" style="background: var(--lcars-alert)" type="button">Alert</button>
+  </nav>
+
+  <main id="main" class="lcars-sweep-in" style="--i:2" role="main">
+    <article class="card">
+      <div class="card-marker" aria-hidden="true"></div>
+      <div class="card-body">
+        <div class="card-title">Damage Report — Deck 12</div>
+        <div class="card-meta">0927 HRS · EPS CONDUIT 4 · MINOR</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-marker" style="background: var(--lcars-nav)" aria-hidden="true"></div>
+      <div class="card-body">
+        <div class="card-title">Science Team — Update</div>
+        <div class="card-meta">0931 HRS · PLANETOID SCAN COMPLETE</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-marker" style="background: var(--lcars-alert)" aria-hidden="true"></div>
+      <div class="card-body">
+        <div class="card-title">Alert — Shuttle Bay 2</div>
+        <div class="card-meta">0938 HRS · DOOR INTERLOCK OPEN</div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="lcars-bar bar-round footer-bar lcars-sweep-in" style="--i:3; background: var(--lcars-data-2)" role="contentinfo">
+    <span id="status-msg">STANDBY</span>
+    <span class="bar-right">
+      <span class="lcars-status-dot square lcars-blink-fast" aria-hidden="true"></span>
+    </span>
+  </footer>
+
+</div>
+
+<script type="module">
+  import { LcarsAudio, LcarsAlert, LcarsBoot } from '../scripts/lcars-core.js';
+
+  document.querySelectorAll('[data-beep]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.beep;
+      if (mode === 'std') LcarsAudio.beep();
+      else if (mode === 'confirm') LcarsAudio.confirm();
+      else if (mode === 'alert') LcarsAudio.alert();
+    });
+  });
+
+  const padd = document.getElementById('padd');
+  const statusMsg = document.getElementById('status-msg');
+  let alertOn = false;
+  document.getElementById('alert-btn').addEventListener('click', () => {
+    alertOn = LcarsAlert.toggle(padd, {
+      statusEl: statusMsg,
+      onMsg: 'ALERT — ACKNOWLEDGE',
+      offMsg: 'STANDBY',
+      state: !alertOn,
+      sound: true,
+    });
+  });
+
+  LcarsBoot.sweep('.lcars-sweep-in');
+</script>
+</body>
+</html>
