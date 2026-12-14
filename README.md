@@ -22,7 +22,7 @@
 | `templates/palettes-2027.css` | Drop-in CSS that maps every 2027 palette to the semantic component variables |
 | `scripts/lcars-core.js` | Reusable JS primitives: `LcarsAudio`, `LcarsAlert`, `LcarsReadout`, `LcarsBoot`, `LcarsChart`, `LcarsTelemetry` |
 | `scripts/build_palette.py` | Emit CSS custom properties for any canon era (now includes Lower Decks PADD) |
-| `docs/screenshots/` | Verified renders of both templates |
+| `docs/screenshots/` | Verified renders of all templates and the 2027 gallery |
 
 ## Quick Start
 
@@ -50,6 +50,16 @@ python3 scripts/build_palette.py --list                  # all 9 palettes
 5. **Flat light** — no gradients, no shadows, no easing; panels snap, lights hard-blink
 
 ![LCARS Dashboard Template](docs/screenshots/lcars-dashboard.png)
+
+## 2027 Palette Renders
+
+The dashboard in the **Luminous Blue** 2027 palette:
+
+![LCARS Dashboard — Luminous Blue 2027](docs/screenshots/lcars-dashboard-luminous-blue.png)
+
+The full **2027 palette gallery** (16 sets × 7 colors):
+
+![LCARS 2027 Palette Gallery](docs/screenshots/lcars-palette-gallery-2027.png)
 
 ## Semantic Theming
 
